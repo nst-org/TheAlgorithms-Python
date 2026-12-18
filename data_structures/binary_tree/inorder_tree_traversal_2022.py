@@ -72,7 +72,7 @@ def main() -> None:
     # main function
     root = make_tree()
     print("Printing values of binary search tree in Inorder Traversal.")
-    inorder(root)
+    print(inorder(root))
 
 
 if __name__ == "__main__":
