@@ -52,10 +52,7 @@ class MLFQ:
         >>> mlfq.calculate_sequence_of_finish_queue()
         ['P2', 'P4', 'P1', 'P3']
         """
-        sequence = []
-        for i in range(len(self.finish_queue)):
-            sequence.append(self.finish_queue[i].process_name)
-        return sequence
+        return [process.process_name for process in self.finish_queue]
 
     def calculate_waiting_time(self, queue: list[Process]) -> list[int]:
         """
@@ -69,10 +66,7 @@ class MLFQ:
         >>> mlfq.calculate_waiting_time([P1, P2, P3, P4])
         [83, 17, 94, 101]
         """
-        waiting_times = []
-        for i in range(len(queue)):
-            waiting_times.append(queue[i].waiting_time)
-        return waiting_times
+        return [process.waiting_time for process in queue]
 
     def calculate_turnaround_time(self, queue: list[Process]) -> list[int]:
         """
@@ -86,10 +80,7 @@ class MLFQ:
         >>> mlfq.calculate_turnaround_time([P1, P2, P3, P4])
         [136, 34, 162, 125]
         """
-        turnaround_times = []
-        for i in range(len(queue)):
-            turnaround_times.append(queue[i].turnaround_time)
-        return turnaround_times
+        return [process.turnaround_time for process in queue]
 
     def calculate_completion_time(self, queue: list[Process]) -> list[int]:
         """
@@ -103,10 +94,7 @@ class MLFQ:
         >>> mlfq.calculate_completion_time([P1, P2, P3, P4])
         [136, 34, 162, 125]
         """
-        completion_times = []
-        for i in range(len(queue)):
-            completion_times.append(queue[i].stop_time)
-        return completion_times
+        return [process.stop_time for process in queue]
 
     def calculate_remaining_burst_time_of_processes(
         self, queue: deque[Process]
