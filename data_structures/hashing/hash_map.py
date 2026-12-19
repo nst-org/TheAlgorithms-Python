@@ -133,6 +133,9 @@ class HashMap(MutableMapping[KEY, VAL]):
 
     def _add_item(self, key: KEY, val: VAL) -> None:
         """
+        Note: _add_item does NOT auto-resize ie. The hash map will not expand to accommodate new values.
+        Use hm[key] = val (__setitem__) for that.
+
         Try to add 3 elements when the size is 5
         >>> hm = HashMap(5)
         >>> hm._add_item(1, 10)
@@ -150,6 +153,8 @@ class HashMap(MutableMapping[KEY, VAL]):
         HashMap(-5: 10, 6: 30, -7: 20)
 
         Try to add 3 elements when size is 1
+        HashMap(1) has 1 bucket — _add_item can't grow it, so only the
+        first insert survives; the others silently collide and are dropped.
         >>> hm = HashMap(1)
         >>> hm._add_item(10, 13.2)
         >>> hm._add_item(6, 5.26)
