@@ -73,6 +73,8 @@ class Adam:
         >>> updated = optimizer.update(0, params, grads)
         >>> updated.shape
         (2,)
+        >>> np.round(updated, 4).tolist()
+        [0.9, 1.9]
         """
         if param_id not in self.m:
             self.m[param_id] = np.zeros_like(params)
