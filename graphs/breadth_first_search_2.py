@@ -52,7 +52,7 @@ def breadth_first_search(graph: dict, start: str) -> list[str]:
 
 def breadth_first_search_with_deque(graph: dict, start: str) -> list[str]:
     """
-    Implementation of breadth first search using collection.queue.
+    Implementation of breadth first search using collections.deque.
 
     >>> ''.join(breadth_first_search_with_deque(G, 'A'))
     'ABCDEF'
