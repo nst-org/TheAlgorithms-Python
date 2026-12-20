@@ -81,8 +81,8 @@ def generate_images(cells: list[list[int]], frames: int) -> list[Image.Image]:
         assert pixels is not None
 
         # Save cells to image
-        for x in range(len(cells)):
-            for y in range(len(cells[0])):
+        for y in range(len(cells)):
+            for x in range(len(cells[0])):
                 colour = 255 - cells[y][x] * 255
                 pixels[x, y] = (colour, colour, colour)
 
