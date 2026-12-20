@@ -15,6 +15,10 @@ on a graph, and ``stalin_sort``/``wiggle_sort`` deliberately do not fully sort).
 ``rec_insertion_sort`` is also left out of the battery: it sorts in place and
 returns ``None`` rather than the sorted collection, so it is exercised
 separately below.
+
+To run these tests from the repository root::
+
+    python -m pytest tests/test_sorts.py -v
 """
 
 from dataclasses import dataclass
