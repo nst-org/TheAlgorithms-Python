@@ -54,8 +54,8 @@ def exponential_moving_average(
         if i == 0 or window_size == 1:
             moving_average = stock_price
         elif i <= window_size:
-            # Assigning simple moving average till the window_size for the first time
-            # is reached
+            # Warm-up: average each new price with the running value (weight 0.5)
+            # until window_size is reached
             moving_average = (moving_average + stock_price) * 0.5
         else:
             # Calculating exponential moving average based on current timestamp data
