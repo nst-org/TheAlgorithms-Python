@@ -103,6 +103,10 @@ def graham_scan(points: list[tuple[int, int]]) -> list[tuple[int, int]]:
     >>> graham_scan([(0, 0), (1, 0), (1, 1), (0, 1)])
     [(0, 0), (1, 0), (1, 1), (0, 1)]
 
+    The center point (1, 1) lies inside the square, so only the corners remain.
+    >>> graham_scan([(0, 0), (2, 0), (1, 1), (2, 2), (0, 2)])
+    [(0, 0), (2, 0), (2, 2), (0, 2)]
+
     >>> graham_scan([(0, 0), (1, 1), (2, 2), (3, 3), (-1, 2)])
     [(0, 0), (1, 1), (2, 2), (3, 3), (-1, 2)]
 
